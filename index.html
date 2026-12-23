@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+
+  <title>LIA Library - Secure Login Test</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f4;
+      color: #153b49;
+      margin: 0;
+    }
+
+    header {
+      background: #153b49;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 420px;
+      margin: 40px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    button {
+      background: #153b49;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 15px 0;
+    }
+
+    #result {
+      padding: 15px;
+      margin-top: 15px;
+      line-height: 1.8;
+      background: #f1f5f4;
+      border-radius: 8px;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>LIA Library</h1>
+  <p>Secure Authentication Test V1</p>
+</header>
+
+<main>
+
+  <h2>Welcome / Benvenuti</h2>
+
+  <p>Secure browser compatibility test</p>
+  <p>Test di compatibilità del browser</p>
+
+  <button id="testButton">
+    Run security test / Avvia test
+  </button>
+
+  <div id="result">
+    Ready / Pronto
+  </div>
+
+  <p class="note">
+    Authentication development only.<br>
+    No student or library data is accessed.
+  </p>
+
+</main>
+
+<script>
+"use strict";
+
+const storageKey = "lia_secure_test_v1";
+
+document.getElementById("testButton")
+  .addEventListener("click", async function () {
+
+    const result = document.getElementById("result");
+
+    try {
+
+      if (!window.isSecureContext) {
+        throw new Error("HTTPS required");
+      }
+
+      if (!window.crypto ||
+          !window.crypto.getRandomValues ||
+          !window.crypto.subtle) {
+        throw new Error("Browser cryptography unavailable");
+      }
+
+      const randomBytes = new Uint8Array(32);
+
+      window.crypto.getRandomValues(randomBytes);
+
+      const browserSecret = Array.from(randomBytes)
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+
+      sessionStorage.setItem(storageKey, browserSecret);
+
+      const recoveredSecret =
+        sessionStorage.getItem(storageKey);
+
+      if (recoveredSecret !== browserSecret) {
+        throw new Error("Session storage check failed");
+      }
+
+      const encodedSecret =
+        new TextEncoder().encode(recoveredSecret);
+
+      const hash = await window.crypto.subtle.digest(
+        "SHA-256",
+        encodedSecret
+      );
+
+      if (hash.byteLength !== 32) {
+        throw new Error("Hash verification failed");
+      }
+
+      result.textContent =
+        "PASS: HTTPS connection\n" +
+        "PASS: Secure random generation\n" +
+        "PASS: Browser session storage\n" +
+        "PASS: SHA-256 hashing\n\n" +
+        "ALL TESTS PASSED";
+
+      result.style.whiteSpace = "pre-line";
+      result.style.color = "#176b3a";
+
+    } catch (error) {
+
+      result.textContent = "TEST FAILED: " + error.message;
+      result.style.color = "#b91c1c";
+
+    } finally {
+
+      try {
+        sessionStorage.removeItem(storageKey);
+      } catch (_) {}
+
+    }
+
+  });
+</script>
+
+</body>
+</html>
