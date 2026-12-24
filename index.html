@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>LIA Library - Secure Login V8</title>
+  <title>LIA Library - Secure Login V9</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -53,26 +53,26 @@
 <body>
 <header>
   <h1>LIA Library</h1>
-  <p>Loans, Renewals and Overdue V8</p>
+  <p>Loans and Reservations V9</p>
 </header>
 <main>
   <h2>Welcome / Benvenuti</h2>
   <p>Staff access / Accesso staff</p>
-  <button id="login" onclick="beginLogin('V8')">
+  <button id="login" onclick="beginLogin('V9')">
     Sign in with Google / Accedi con Google
   </button>
-  <button id="fallback" onclick="beginLogin('V7')">
-    V7 fallback / Versione precedente
+  <button id="fallback" onclick="beginLogin('V8')">
+    V8 fallback / Versione precedente
   </button>
   <div id="status" role="status">Ready / Pronto</div>
   <p class="note">Lending test only. Use fictitious books and borrowers, not real student data.</p>
 </main>
 <script>
 const ENDPOINTS = Object.freeze({
-  V8: 'https://script.google.com/macros/s/AKfycbzGabYQNxs-gmcNBdTMuYVwd7Qeo4oUI8N-HqVJpFoPBY7j058ryyV2EyzSW6mMHyCO-Q/exec',
-  V7: 'https://script.google.com/macros/s/AKfycbwp4e0BIj0zbajZ9p3ugWvZjreJAoob6jZuZDBadijXYExAw0hjCCsKIpJuwrENKBIX3A/exec'
+  V9: 'https://script.google.com/macros/s/AKfycbwa9KMRxELxDDT2G7Bffk9NqrQDJvvXRzRMU5KRRJAq5wzh0ZJ1LmCAWNNJQDWxFPQsAw/exec',
+  V8: 'https://script.google.com/macros/s/AKfycbzGabYQNxs-gmcNBdTMuYVwd7Qeo4oUI8N-HqVJpFoPBY7j058ryyV2EyzSW6mMHyCO-Q/exec'
 });
-const STORAGE_KEY = 'lia_auth_v8_request';
+const STORAGE_KEY = 'lia_auth_v9_request';
 
 function status(message) {
   document.getElementById('status').textContent = message;
@@ -83,7 +83,7 @@ function buttons(disabled) {
   );
 }
 function validVersion(version) {
-  return version === 'V8' || version === 'V7';
+  return version === 'V9' || version === 'V8';
 }
 function randomSecret() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)),
@@ -166,3 +166,4 @@ handleCallback();
 </script>
 </body>
 </html>
+s
