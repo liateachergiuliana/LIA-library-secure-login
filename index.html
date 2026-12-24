@@ -1,13 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>LIA Library - Secure Login V3</title>
-
+  <title>LIA Library - Secure Login V4</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
       background: #f1f5f4;
@@ -15,204 +14,155 @@
       margin: 0;
       text-align: center;
     }
-
-    header {
-      background: #153b49;
-      color: white;
-      padding: 22px;
-    }
-
+    header { background: #153b49; color: white; padding: 22px; }
     main {
-      max-width: 420px;
-      margin: 40px auto;
+      max-width: 460px;
+      margin: 35px auto;
       padding: 25px;
       background: white;
       border-radius: 12px;
+      width: calc(100% - 32px);
     }
-
     button {
       background: #176b5b;
       color: white;
       border: none;
       border-radius: 8px;
-      padding: 15px 25px;
+      padding: 15px 20px;
       font-size: 16px;
       cursor: pointer;
+      width: 100%;
     }
-
-    button:disabled {
-      opacity: 0.5;
+    button:disabled { opacity: 0.5; cursor: default; }
+    #fallback {
+      background: white;
+      color: #153b49;
+      border: 1px solid #a9bdb9;
+      margin-top: 12px;
     }
-
     #status {
       background: #e8f2ef;
       padding: 15px;
       margin-top: 20px;
       border-radius: 8px;
+      overflow-wrap: anywhere;
     }
+    .note { font-size: 14px; }
   </style>
 </head>
-
 <body>
-
 <header>
   <h1>LIA Library</h1>
-  <p>Secure Authentication V3</p>
+  <p>Secure Authentication V4</p>
 </header>
-
 <main>
   <h2>Welcome / Benvenuti</h2>
-
-  <p>Staff access / Accesso docenti</p>
-
-  <button id="login" onclick="beginLogin()">
+  <p>Staff access / Accesso staff</p>
+  <button id="login" onclick="beginLogin('V4')">
     Sign in with Google / Accedi con Google
   </button>
-
-  <div id="status" role="status">
-    Ready / Pronto
-  </div>
-
-  <p>Authentication test only.</p>
-  <p>No library data is accessed.</p>
+  <button id="fallback" onclick="beginLogin('V3')">
+    V3 fallback / Versione precedente
+  </button>
+  <div id="status" role="status">Ready / Pronto</div>
+  <p class="note">Authentication test only. No library data is accessed.</p>
 </main>
-
 <script>
-const ENDPOINT =
-  'https://script.google.com/macros/s/AKfycbxmvEO9_YiqyyrVkPU37qTMTUv4gxfifAlcAYlZoeqZMTLdHeeb0GzOB7I9SQE9urmMgg/exec';
-
-const STORAGE_KEY = 'lia_auth_v3';
+const ENDPOINTS = Object.freeze({
+  V4: 'https://script.google.com/macros/s/AKfycbxRisQAQ9DX2CCZJjJPkCEjv_G_6qHdpcjgOANV8NMSKb7BcUmpyS1y1gPbKDeFEahlaw/exec',
+  V3: 'https://script.google.com/macros/s/AKfycbxmvEO9_YiqyyrVkPU37qTMTUv4gxfifAlcAYlZoeqZMTLdHeeb0GzOB7I9SQE9urmMgg/exec'
+});
+const STORAGE_KEY = 'lia_auth_v4_request';
 
 function status(message) {
   document.getElementById('status').textContent = message;
 }
-
-function randomSecret() {
-  const bytes = crypto.getRandomValues(new Uint8Array(32));
-
-  return Array.from(bytes, b =>
-    b.toString(16).padStart(2, '0')
-  ).join('');
-}
-
-async function makeChallenge(verifier) {
-  const bytes = new TextEncoder().encode(verifier);
-
-  const digest = await crypto.subtle.digest(
-    'SHA-256', bytes
+function buttons(disabled) {
+  ['login','fallback'].forEach(id =>
+    document.getElementById(id).disabled = disabled
   );
-
-  return btoa(
-    String.fromCharCode(...new Uint8Array(digest))
-  )
-  .replace(/\+/g, '-')
-  .replace(/\//g, '_')
-  .replace(/=+$/, '');
 }
-
-function submitRequest(data) {
+function validVersion(version) {
+  return version === 'V4' || version === 'V3';
+}
+function randomSecret() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(32)),
+    b => b.toString(16).padStart(2, '0')).join('');
+}
+async function makeChallenge(verifier) {
+  const digest = await crypto.subtle.digest(
+    'SHA-256', new TextEncoder().encode(verifier)
+  );
+  return btoa(String.fromCharCode(...new Uint8Array(digest)))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function submitRequest(version, data) {
+  if (!validVersion(version)) throw new Error('Invalid version.');
   const form = document.createElement('form');
-
   form.method = 'POST';
-  form.action = ENDPOINT;
+  form.action = ENDPOINTS[version];
   form.target = '_self';
-
   Object.entries(data).forEach(([name, value]) => {
     const input = document.createElement('input');
-
     input.type = 'hidden';
     input.name = name;
     input.value = value;
-
     form.appendChild(input);
   });
-
   document.body.appendChild(form);
   form.submit();
 }
-
-async function beginLogin() {
-  document.getElementById('login').disabled = true;
-
+async function beginLogin(version) {
+  buttons(true);
   try {
-    status('Preparing secure authentication...');
-
+    if (!validVersion(version)) throw new Error('Invalid version.');
+    status('Preparing secure authentication ' + version + '...');
     const state = randomSecret();
     const verifier = randomSecret();
-
     const challenge = await makeChallenge(verifier);
-
-    sessionStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({
-        state: state,
-        verifier: verifier,
-        expires: Date.now() + 600000
-      })
-    );
-
-    submitRequest({
-      action: 'start',
-      state: state,
-      challenge: challenge
-    });
-
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+      version, state, verifier, expires: Date.now() + 600000
+    }));
+    submitRequest(version, { action: 'start', state, challenge });
   } catch (error) {
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (ignored) {}
     status('Unable to start login. Please try again.');
-    document.getElementById('login').disabled = false;
+    buttons(false);
   }
 }
-
 function handleCallback() {
   const params = new URLSearchParams(location.search);
-
-  if (!params.has('code') &&
-      !params.has('state') &&
-      !params.has('error')) {
-    return;
-  }
-
+  if (!params.has('code') && !params.has('state') && !params.has('error')) return;
   history.replaceState(null, '', location.pathname);
-
-  document.getElementById('login').disabled = true;
-
+  buttons(true);
   try {
-    const saved = JSON.parse(
-      sessionStorage.getItem(STORAGE_KEY) || 'null'
-    );
-
+    const raw = sessionStorage.getItem(STORAGE_KEY);
     sessionStorage.removeItem(STORAGE_KEY);
-
-    if (params.has('error')) {
-      throw new Error('Google sign-in cancelled.');
-    }
-
-    if (!saved ||
-        saved.expires < Date.now() ||
+    const saved = JSON.parse(raw || 'null');
+    if (params.has('error') || !saved ||
+        !validVersion(saved.version) ||
+        !Number.isFinite(saved.expires) || saved.expires <= Date.now() ||
+        !/^[a-f0-9]{64}$/.test(saved.state || '') ||
+        !/^[a-f0-9]{64}$/.test(saved.verifier || '') ||
         params.getAll('state').length !== 1 ||
         params.getAll('code').length !== 1 ||
         saved.state !== params.get('state') ||
-        !params.get('code')) {
+        !params.get('code') || params.get('code').length > 4096) {
       throw new Error('Invalid or expired authentication request.');
     }
-
     status('Verifying Google identity...');
-
-    submitRequest({
+    submitRequest(saved.version, {
       action: 'finish',
       state: saved.state,
       verifier: saved.verifier,
       code: params.get('code')
     });
-
   } catch (error) {
     status('Sign-in unsuccessful. Please start again.');
-    document.getElementById('login').disabled = false;
+    buttons(false);
   }
 }
-
 handleCallback();
 </script>
-
 </body>
 </html>
