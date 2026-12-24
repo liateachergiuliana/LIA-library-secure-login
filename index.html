@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>LIA Library - Secure Login V5</title>
+  <title>LIA Library - Secure Login V6</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -53,26 +53,26 @@
 <body>
 <header>
   <h1>LIA Library</h1>
-  <p>Secure Authentication V5</p>
+  <p>Borrower Register V6</p>
 </header>
 <main>
   <h2>Welcome / Benvenuti</h2>
   <p>Staff access / Accesso staff</p>
-  <button id="login" onclick="beginLogin('V5')">
+  <button id="login" onclick="beginLogin('V6')">
     Sign in with Google / Accedi con Google
   </button>
-  <button id="fallback" onclick="beginLogin('V4')">
-    V4 fallback / Versione precedente
+  <button id="fallback" onclick="beginLogin('V5')">
+    V5 fallback / Versione precedente
   </button>
   <div id="status" role="status">Ready / Pronto</div>
-  <p class="note">Authentication and test database only. No real student or library data is accessed.</p>
+  <p class="note">Borrower register test only. Use fictitious records, not real students.</p>
 </main>
 <script>
 const ENDPOINTS = Object.freeze({
-  V5: 'https://script.google.com/macros/s/AKfycbz4ChpeizbEIctQB1P7hA_pE_U56slY_KtxA_UmsS3RCXSN42YQZmzFx9eiCcONDWepKQ/exec',
-  V4: 'https://script.google.com/macros/s/AKfycbxRisQAQ9DX2CCZJjJPkCEjv_G_6qHdpcjgOANV8NMSKb7BcUmpyS1y1gPbKDeFEahlaw/exec'
+  V6: 'https://script.google.com/macros/s/AKfycbycX1Z-ckCIUMptvtuK35vwpdEXlB5bd7JZUnIjDfiWE2dlW82VWB3i6enpxYgaeHLeBg/exec',
+  V5: 'https://script.google.com/macros/s/AKfycbz4ChpeizbEIctQB1P7hA_pE_U56slY_KtxA_UmsS3RCXSN42YQZmzFx9eiCcONDWepKQ/exec'
 });
-const STORAGE_KEY = 'lia_auth_v5_request';
+const STORAGE_KEY = 'lia_auth_v6_request';
 
 function status(message) {
   document.getElementById('status').textContent = message;
@@ -83,7 +83,7 @@ function buttons(disabled) {
   );
 }
 function validVersion(version) {
-  return version === 'V5' || version === 'V4';
+  return version === 'V6' || version === 'V5';
 }
 function randomSecret() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)),
