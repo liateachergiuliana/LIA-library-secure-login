@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>LIA Library - Secure Login V15</title>
+  <title>LIA Library - Secure Login V16</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -53,26 +53,26 @@
 <body>
 <header>
   <h1>LIA Library</h1>
-  <p>Bulk Book Registration V15</p>
+  <p>Copy Status and Lost Loans V16</p>
 </header>
 <main>
   <h2>Welcome / Benvenuti</h2>
   <p>Staff access / Accesso staff</p>
-  <button id="login" onclick="beginLogin('V15')">
+  <button id="login" onclick="beginLogin('V16')">
     Sign in with Google / Accedi con Google
   </button>
-  <button id="fallback" onclick="beginLogin('V14')">
-    V14 fallback / Versione precedente
+  <button id="fallback" onclick="beginLogin('V15')">
+    V15 fallback / Versione precedente
   </button>
   <div id="status" role="status">Ready / Pronto</div>
   <p class="note">Lending test only. Use fictitious books and borrowers, not real student data.</p>
 </main>
 <script>
 const ENDPOINTS = Object.freeze({
-  V15: 'https://script.google.com/macros/s/AKfycbz6xYM_At6q8XWk4Pb69bJmxzhlOA6IQqDz0tNo2mxwgmzbCaWKSJafqCSIQurgYbGJ8g/exec',
-  V14: 'https://script.google.com/macros/s/AKfycbzqNE7U9wEf5TdazzFGWEKtLA67nRUinBJD1hJHRX0rrv-RYkPAkGtfcNxwfQ8xqQzSZA/exec'
+  V16: 'https://script.google.com/macros/s/AKfycbyH5BlgYGeWjfepgZlssxbasm3v4J-zNNHKfIMGLE-xrg3JTFRhtqQpGOMhx2bT5_saBw/exec',
+  V15: 'https://script.google.com/macros/s/AKfycbz6xYM_At6q8XWk4Pb69bJmxzhlOA6IQqDz0tNo2mxwgmzbCaWKSJafqCSIQurgYbGJ8g/exec'
 });
-const STORAGE_KEY = 'lia_auth_v15_request';
+const STORAGE_KEY = 'lia_auth_v16_request';
 
 function status(message) {
   document.getElementById('status').textContent = message;
@@ -83,7 +83,7 @@ function buttons(disabled) {
   );
 }
 function validVersion(version) {
-  return version === 'V15' || version === 'V14';
+  return version === 'V16' || version === 'V15';
 }
 function randomSecret() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)),
