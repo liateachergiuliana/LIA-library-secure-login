@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>LIA Library - Secure Login V18</title>
+  <title>LIA Library - Secure Login V19</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -53,26 +53,26 @@
 <body>
 <header>
   <h1>LIA Library</h1>
-  <p>Automatic Email Reminders V18</p>
+  <p>QR Labels and Printing V19</p>
 </header>
 <main>
   <h2>Welcome / Benvenuti</h2>
   <p>Staff access / Accesso staff</p>
-  <button id="login" onclick="beginLogin('V18')">
+  <button id="login" onclick="beginLogin('V19')">
     Sign in with Google / Accedi con Google
   </button>
-  <button id="fallback" onclick="beginLogin('V17')">
-    V17 fallback / Versione precedente
+  <button id="fallback" onclick="beginLogin('V18')">
+    V18 fallback / Versione precedente
   </button>
   <div id="status" role="status">Ready / Pronto</div>
   <p class="note">Lending test only. Use fictitious books and borrowers, not real student data.</p>
 </main>
 <script>
 const ENDPOINTS = Object.freeze({
-  V18: 'https://script.google.com/macros/s/AKfycby5Ghx6rg0-DhuM1d2iti3RtJReyMNQAOR3ZNJRunEPbQ41q6pDfrTyMVf9dY8QAhddJQ/exec',
-  V17: 'https://script.google.com/macros/s/AKfycbxNAqNwXdmN7U5KqTKp0cUjqdlTvH1m8sx4Aqx6wggzO79js5R0me6dLRJ9svHtzWTZfg/exec'
+  V19: 'https://script.google.com/macros/s/AKfycbxRxv_Zf5yF0shzjCTxEkNr523ttiKVM8f_-cvfNYQOkKRZJwMIiC59utqhOFNj2DQu4g/exec',
+  V18: 'https://script.google.com/macros/s/AKfycby5Ghx6rg0-DhuM1d2iti3RtJReyMNQAOR3ZNJRunEPbQ41q6pDfrTyMVf9dY8QAhddJQ/exec'
 });
-const STORAGE_KEY = 'lia_auth_v18_request';
+const STORAGE_KEY = 'lia_auth_v19_request';
 
 function status(message) {
   document.getElementById('status').textContent = message;
@@ -83,7 +83,7 @@ function buttons(disabled) {
   );
 }
 function validVersion(version) {
-  return version === 'V18' || version === 'V17';
+  return version === 'V19' || version === 'V18';
 }
 function randomSecret() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)),
