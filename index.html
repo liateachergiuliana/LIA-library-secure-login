@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>LIA Library - Secure Login V21</title>
+  <title>LIA Library - Secure Login V22</title>
   <style>
     * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
-      background: #f1f5f4;
-      color: #153b49;
+      background: #f6f6f6;
+      color: #171717;
       margin: 0;
       text-align: center;
     }
-    header { background: #153b49; color: white; padding: 22px; }
+    header { background: #171717; color: white; padding: 22px; border-bottom: 4px solid #f28c28; }
     main {
       max-width: 460px;
       margin: 35px auto;
@@ -24,8 +24,8 @@
       width: calc(100% - 32px);
     }
     button {
-      background: #176b5b;
-      color: white;
+      background: #f28c28;
+      color: #171717;
       border: none;
       border-radius: 8px;
       padding: 15px 20px;
@@ -33,15 +33,16 @@
       cursor: pointer;
       width: 100%;
     }
+    button:focus-visible { outline: 3px solid #ad4900; outline-offset: 3px; }
     button:disabled { opacity: 0.5; cursor: default; }
     #fallback {
       background: white;
-      color: #153b49;
-      border: 1px solid #a9bdb9;
+      color: #171717;
+      border: 1px solid #bcbcbc;
       margin-top: 12px;
     }
     #status {
-      background: #e8f2ef;
+      background: #fff0e0;
       padding: 15px;
       margin-top: 20px;
       border-radius: 8px;
@@ -53,26 +54,26 @@
 <body>
 <header>
   <h1>LIA Library</h1>
-  <p>Staff Workspace V21</p>
+  <p>Staff Workspace V22</p>
 </header>
 <main>
   <h2>Welcome / Benvenuti</h2>
   <p>Staff access / Accesso staff</p>
-  <button id="login" onclick="beginLogin('V21')">
+  <button id="login" onclick="beginLogin('V22')">
     Sign in with Google / Accedi con Google
   </button>
-  <button id="fallback" onclick="beginLogin('V20')">
-    V20 fallback / Versione precedente
+  <button id="fallback" onclick="beginLogin('V21')">
+    V21 fallback / Versione precedente
   </button>
   <div id="status" role="status">Ready / Pronto</div>
   <p class="note">Lending test only. Use fictitious books and borrowers, not real student data.</p>
 </main>
 <script>
 const ENDPOINTS = Object.freeze({
-  V21: 'https://script.google.com/macros/s/AKfycby6M0EjELmWQKOFvngqR7ulNidZIwETSsDDGXRX_800lq9E7QyFxBJKhvdYvg1hCD_zaQ/exec',
-  V20: 'https://script.google.com/macros/s/AKfycbzDqjE_GHiAZ6RVxYPH_PS4hYljdX6Zc7KRJOAHaxi6WEhY3HS1XmXjy1ei1KFLRb46yA/exec'
+  V22: 'https://script.google.com/macros/s/AKfycbyT4M2yAA5E4AIoRVOv5HTTyF1nud8Xy1i0J7LS05_S9I9yMqvSiGq53y2SkPrOUMWJAA/exec',
+  V21: 'https://script.google.com/macros/s/AKfycby6M0EjELmWQKOFvngqR7ulNidZIwETSsDDGXRX_800lq9E7QyFxBJKhvdYvg1hCD_zaQ/exec'
 });
-const STORAGE_KEY = 'lia_auth_v21_request';
+const STORAGE_KEY = 'lia_auth_v22_request';
 
 function status(message) {
   document.getElementById('status').textContent = message;
@@ -83,7 +84,7 @@ function buttons(disabled) {
   );
 }
 function validVersion(version) {
-  return version === 'V21' || version === 'V20';
+  return version === 'V22' || version === 'V21';
 }
 function randomSecret() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)),
