@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>LIA Library - Secure Login V19</title>
+  <title>LIA Library - Secure Login V20</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -53,26 +53,26 @@
 <body>
 <header>
   <h1>LIA Library</h1>
-  <p>QR Labels and Printing V19</p>
+  <p>Persistent Inventory V20</p>
 </header>
 <main>
   <h2>Welcome / Benvenuti</h2>
   <p>Staff access / Accesso staff</p>
-  <button id="login" onclick="beginLogin('V19')">
+  <button id="login" onclick="beginLogin('V20')">
     Sign in with Google / Accedi con Google
   </button>
-  <button id="fallback" onclick="beginLogin('V18')">
-    V18 fallback / Versione precedente
+  <button id="fallback" onclick="beginLogin('V19')">
+    V19 fallback / Versione precedente
   </button>
   <div id="status" role="status">Ready / Pronto</div>
   <p class="note">Lending test only. Use fictitious books and borrowers, not real student data.</p>
 </main>
 <script>
 const ENDPOINTS = Object.freeze({
-  V19: 'https://script.google.com/macros/s/AKfycbxRxv_Zf5yF0shzjCTxEkNr523ttiKVM8f_-cvfNYQOkKRZJwMIiC59utqhOFNj2DQu4g/exec',
-  V18: 'https://script.google.com/macros/s/AKfycby5Ghx6rg0-DhuM1d2iti3RtJReyMNQAOR3ZNJRunEPbQ41q6pDfrTyMVf9dY8QAhddJQ/exec'
+  V20: 'https://script.google.com/macros/s/AKfycbzDqjE_GHiAZ6RVxYPH_PS4hYljdX6Zc7KRJOAHaxi6WEhY3HS1XmXjy1ei1KFLRb46yA/exec',
+  V19: 'https://script.google.com/macros/s/AKfycbxRxv_Zf5yF0shzjCTxEkNr523ttiKVM8f_-cvfNYQOkKRZJwMIiC59utqhOFNj2DQu4g/exec'
 });
-const STORAGE_KEY = 'lia_auth_v19_request';
+const STORAGE_KEY = 'lia_auth_v20_request';
 
 function status(message) {
   document.getElementById('status').textContent = message;
@@ -83,7 +83,7 @@ function buttons(disabled) {
   );
 }
 function validVersion(version) {
-  return version === 'V19' || version === 'V18';
+  return version === 'V20' || version === 'V19';
 }
 function randomSecret() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)),
