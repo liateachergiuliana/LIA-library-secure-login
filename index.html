@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>LIA Library - Secure Login V23</title>
+  <title>LIA Library - Secure Login V24</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -54,26 +54,26 @@
 <body>
 <header>
   <h1>LIA Library</h1>
-  <p>Staff Workspace V23</p>
+  <p>Staff Workspace V24</p>
 </header>
 <main>
   <h2>Welcome / Benvenuti</h2>
   <p>Staff access / Accesso staff</p>
-  <button id="login" onclick="beginLogin('V23')">
+  <button id="login" onclick="beginLogin('V24')">
     Open live library preview / Apri anteprima biblioteca reale
   </button>
   <button id="fallback" onclick="beginLogin('V22')">
     V22 test workspace / Area di prova V22
   </button>
   <div id="status" role="status">Ready / Pronto</div>
-  <p class="note">V23: live catalogue, read-only preview. Email delivery off. V22: test data only. / V23: catalogo reale, anteprima in sola lettura. Invio email disattivato. V22: solo dati di prova.</p>
+  <p class="note">V24: live catalogue, read-only preview. Email delivery off. V22: test data only. / V24: catalogo reale, anteprima in sola lettura. Invio email disattivato. V22: solo dati di prova.</p>
 </main>
 <script>
 const ENDPOINTS = Object.freeze({
-  V23: 'https://script.google.com/macros/s/AKfycbxrt7a7O3Vk2ZVcSth2_mb6fCLuhXsu6Edr19uRohuN2DQ2EvDi69Xt77o_iy9kxsPf/exec',
+  V24: 'https://script.google.com/macros/s/AKfycbxK-38l1eCI_DOddKo_yyahdPcrzF45TvCOJ1ijvXokj7knBDbCFXn6ULiX7DYlZxIy/exec',
   V22: 'https://script.google.com/macros/s/AKfycbyT4M2yAA5E4AIoRVOv5HTTyF1nud8Xy1i0J7LS05_S9I9yMqvSiGq53y2SkPrOUMWJAA/exec'
 });
-const STORAGE_KEY = 'lia_auth_v23_request';
+const STORAGE_KEY = 'lia_auth_v24_request';
 
 function status(message) {
   document.getElementById('status').textContent = message;
@@ -84,7 +84,7 @@ function buttons(disabled) {
   );
 }
 function validVersion(version) {
-  return version === 'V23' || version === 'V22';
+  return version === 'V24' || version === 'V22';
 }
 function randomSecret() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)),
