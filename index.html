@@ -4,74 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>LIA Library - Secure Login V24</title>
+  <title>LIA Staff Portal</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: Arial, sans-serif;
-      background: #f6f6f6;
-      color: #171717;
-      margin: 0;
-      text-align: center;
-    }
-    header { background: #171717; color: white; padding: 22px; border-bottom: 4px solid #f28c28; }
-    main {
-      max-width: 460px;
-      margin: 35px auto;
-      padding: 25px;
-      background: white;
-      border-radius: 12px;
-      width: calc(100% - 32px);
-    }
-    button {
-      background: #f28c28;
-      color: #171717;
-      border: none;
-      border-radius: 8px;
-      padding: 15px 20px;
-      font-size: 16px;
-      cursor: pointer;
-      width: 100%;
-    }
-    button:focus-visible { outline: 3px solid #ad4900; outline-offset: 3px; }
-    button:disabled { opacity: 0.5; cursor: default; }
-    #fallback {
-      background: white;
-      color: #171717;
-      border: 1px solid #bcbcbc;
-      margin-top: 12px;
-    }
-    #status {
-      background: #fff0e0;
-      padding: 15px;
-      margin-top: 20px;
-      border-radius: 8px;
-      overflow-wrap: anywhere;
-    }
-    .note { font-size: 14px; }
+    *{box-sizing:border-box}
+    body{font:16px Arial,sans-serif;background:#f6f6f6;color:#171717;margin:0}
+    header{text-align:center;background:#171717;color:#fff;padding:24px 18px;border-bottom:5px solid #f28c28}
+    header h1{font-size:30px;margin:0 0 7px}header p{margin:0;color:#e5e5e5}
+    main{max-width:760px;margin:30px auto;padding:0 16px}
+    .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    article{background:#fff;border:1px solid #ddd;border-radius:12px;padding:20px;display:flex;flex-direction:column;align-items:flex-start}
+    h2{margin:0 0 9px;font-size:23px}
+    article p{margin:0 0 16px;line-height:1.45;color:#414141}
+    .badge{font-size:13px;font-weight:bold;color:#6b3705;background:#fff0df;border-radius:5px;padding:5px 8px;margin-bottom:12px}
+    button{background:#f28c28;color:#171717;border:0;border-radius:8px;padding:13px 15px;font:inherit;font-weight:bold;cursor:pointer;width:100%;margin-top:auto}
+    button:focus-visible{outline:3px solid #ad4900;outline-offset:3px}
+    button:disabled{opacity:.55;cursor:default}
+    #fallback{border:1px solid #bcbcbc;background:#fff;font-weight:normal;margin-top:8px}
+    .test-area{margin-top:16px}.test-area h2{font-size:17px}
+    #status{text-align:center;background:#fff0df;border-radius:8px;padding:13px;margin-top:18px;overflow-wrap:anywhere}
+    @media(max-width:600px){main{margin:18px auto}.apps{grid-template-columns:1fr}article{padding:18px}}
   </style>
 </head>
 <body>
-<header>
-  <h1>LIA Library</h1>
-  <p>Staff Workspace V24</p>
-</header>
-<main>
-  <h2>Welcome / Benvenuti</h2>
-  <p>Staff access / Accesso staff</p>
-  <button id="login" onclick="beginLogin('V24')">
-    Open live library preview / Apri anteprima biblioteca reale
-  </button>
-  <button id="fallback" onclick="beginLogin('V22')">
-    V22 test workspace / Area di prova V22
-  </button>
-  <div id="status" role="status">Ready / Pronto</div>
-  <p class="note">V24: live catalogue, read-only preview. Email delivery off. V22: test data only. / V24: catalogo reale, anteprima in sola lettura. Invio email disattivato. V22: solo dati di prova.</p>
-</main>
-<script>
+  <header><h1>LIA Staff Portal</h1><p>Portale del personale</p></header>
+  <main>
+    <div class="apps">
+      <article>
+        <span class="badge">V24 · LIVE · READ-ONLY / SOLA LETTURA</span>
+        <h2>Library / Biblioteca</h2>
+        <p>Student lending and catalogue / Prestiti agli studenti e catalogo.</p>
+        <button id="login" type="button" onclick="beginLogin('V24')">Open library / Apri biblioteca</button>
+      </article>
+      <article>
+        <span class="badge">V1 · TEST ONLY / SOLO TEST</span>
+        <h2>Teaching Resources / Risorse didattiche</h2>
+        <p>Teacher loans and materials / Prestiti ai docenti e materiali. Administrators only / Solo amministratori.</p>
+        <button id="resources" type="button" onclick="beginLogin('TR1')">Open teaching resources / Apri risorse</button>
+      </article>
+    </div>
+    <article class="test-area">
+      <h2>Library test workspace / Biblioteca di prova</h2>
+      <p>V22 · Fictional data only / Solo dati fittizi.</p>
+      <button id="fallback" type="button" onclick="beginLogin('V22')">Open V22 test / Apri prova V22</button>
+    </article>
+    <div id="status" role="status" aria-live="polite">Ready / Pronto</div>
+  </main>
+  <script>
+
 const ENDPOINTS = Object.freeze({
   V24: 'https://script.google.com/macros/s/AKfycbxK-38l1eCI_DOddKo_yyahdPcrzF45TvCOJ1ijvXokj7knBDbCFXn6ULiX7DYlZxIy/exec',
-  V22: 'https://script.google.com/macros/s/AKfycbyT4M2yAA5E4AIoRVOv5HTTyF1nud8Xy1i0J7LS05_S9I9yMqvSiGq53y2SkPrOUMWJAA/exec'
+  V22: 'https://script.google.com/macros/s/AKfycbyT4M2yAA5E4AIoRVOv5HTTyF1nud8Xy1i0J7LS05_S9I9yMqvSiGq53y2SkPrOUMWJAA/exec',
+  TR1: 'https://script.google.com/macros/s/AKfycbyxelxQbbqwEAGNPLCo0yjvQRt8GudOeS3M_zXB8r_ukPS09nMrgnM04BUtMgTUYm0/exec'
 });
 const STORAGE_KEY = 'lia_auth_v24_request';
 
@@ -79,12 +62,12 @@ function status(message) {
   document.getElementById('status').textContent = message;
 }
 function buttons(disabled) {
-  ['login','fallback'].forEach(id =>
+  ['login','resources','fallback'].forEach(id =>
     document.getElementById(id).disabled = disabled
   );
 }
 function validVersion(version) {
-  return version === 'V24' || version === 'V22';
+  return version === 'V24' || version === 'V22' || version === 'TR1';
 }
 function randomSecret() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)),
@@ -117,7 +100,7 @@ async function beginLogin(version) {
   buttons(true);
   try {
     if (!validVersion(version)) throw new Error('Invalid version.');
-    status('Preparing secure authentication ' + version + '...');
+    status('Preparing secure authentication / Autenticazione in corso…');
     const state = randomSecret();
     const verifier = randomSecret();
     const challenge = await makeChallenge(verifier);
@@ -164,6 +147,7 @@ function handleCallback() {
   }
 }
 handleCallback();
-</script>
+
+  </script>
 </body>
 </html>
