@@ -19,8 +19,8 @@
     button{background:#f28c28;color:#171717;border:0;border-radius:8px;padding:13px 15px;font:inherit;font-weight:bold;cursor:pointer;width:100%;margin-top:auto}
     button:focus-visible{outline:3px solid #ad4900;outline-offset:3px}
     button:disabled{opacity:.55;cursor:default}
-    #fallback{border:1px solid #bcbcbc;background:#fff;font-weight:normal;margin-top:8px}
-    .test-area{margin-top:16px}.test-area h2{font-size:17px}
+    #fallback,#resources{border:1px solid #bcbcbc;background:#fff;font-weight:normal;margin-top:8px}
+    .tests{margin-top:16px}.test-area{margin-top:0}.test-area h2{font-size:17px}
     #status{text-align:center;background:#fff0df;border-radius:8px;padding:13px;margin-top:18px;overflow-wrap:anywhere}
     @media(max-width:600px){main{margin:18px auto}.apps{grid-template-columns:1fr}article{padding:18px}}
   </style>
@@ -36,17 +36,26 @@
         <button id="login" type="button" onclick="beginLogin('V24')">Open library / Apri biblioteca</button>
       </article>
       <article>
-        <span class="badge">TEST ONLY / SOLO TEST</span>
+        <span class="badge">V6 · LIVE · READ-ONLY / SOLA LETTURA</span>
         <h2>Teaching Resources / Risorse didattiche</h2>
         <p>Teacher loans and materials / Prestiti ai docenti e materiali. Administrators only / Solo amministratori.</p>
-        <button id="resources" type="button" onclick="beginLogin('TR1')">Open teaching resources / Apri risorse</button>
+        <button id="resourcesLive" type="button" onclick="beginLogin('TR6')">Open teaching resources / Apri risorse</button>
       </article>
     </div>
-    <article class="test-area">
-      <h2>Library test workspace / Biblioteca di prova</h2>
-      <p>V22 · Fictional data only / Solo dati fittizi.</p>
-      <button id="fallback" type="button" onclick="beginLogin('V22')">Open V22 test / Apri prova V22</button>
-    </article>
+    <div class="apps tests">
+      <article class="test-area">
+        <span class="badge">V22 · TEST ONLY / SOLO TEST</span>
+        <h2>Library test workspace / Biblioteca di prova</h2>
+        <p>Fictional data only / Solo dati fittizi.</p>
+        <button id="fallback" type="button" onclick="beginLogin('V22')">Open V22 test / Apri prova V22</button>
+      </article>
+      <article class="test-area">
+        <span class="badge">V5 · TEST ONLY / SOLO TEST</span>
+        <h2>Teaching resources test / Risorse didattiche di prova</h2>
+        <p>Fictional data only / Solo dati fittizi. Administrators only / Solo amministratori.</p>
+        <button id="resources" type="button" onclick="beginLogin('TR1')">Open V5 test / Apri prova V5</button>
+      </article>
+    </div>
     <div id="status" role="status" aria-live="polite">Ready / Pronto</div>
   </main>
   <script>
@@ -54,7 +63,8 @@
 const ENDPOINTS = Object.freeze({
   V24: 'https://script.google.com/macros/s/AKfycbxK-38l1eCI_DOddKo_yyahdPcrzF45TvCOJ1ijvXokj7knBDbCFXn6ULiX7DYlZxIy/exec',
   V22: 'https://script.google.com/macros/s/AKfycbyT4M2yAA5E4AIoRVOv5HTTyF1nud8Xy1i0J7LS05_S9I9yMqvSiGq53y2SkPrOUMWJAA/exec',
-  TR1: 'https://script.google.com/macros/s/AKfycbzuhavp907yc3bNxjzcAaGhShpocgP7yHpzGzyjBmhRttuqVJCSPdf3QaIWYDEUygR2/exec'
+  TR1: 'https://script.google.com/macros/s/AKfycbzuhavp907yc3bNxjzcAaGhShpocgP7yHpzGzyjBmhRttuqVJCSPdf3QaIWYDEUygR2/exec',
+  TR6: 'https://script.google.com/macros/s/AKfycbxswH6ZRcntBuOf6k0ro3Kd5zaI2RJx0Gog2SlFzC6kBtzyjiSZXyMZIn7P6xb6Ij5wHw/exec'
 });
 const STORAGE_KEY = 'lia_auth_v24_request';
 
@@ -62,12 +72,12 @@ function status(message) {
   document.getElementById('status').textContent = message;
 }
 function buttons(disabled) {
-  ['login','resources','fallback'].forEach(id =>
+  ['login','resourcesLive','resources','fallback'].forEach(id =>
     document.getElementById(id).disabled = disabled
   );
 }
 function validVersion(version) {
-  return version === 'V24' || version === 'V22' || version === 'TR1';
+  return version === 'V24' || version === 'V22' || version === 'TR1' || version === 'TR6';
 }
 function randomSecret() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)),
